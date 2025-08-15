@@ -208,6 +208,8 @@ public:
     void deserialize(main::ClientContext* context, StorageManager* storageManager,
         common::Deserializer& deSer) override;
 
+    void vacuum(transaction::Transaction* transaction);
+
 private:
     void validatePkNotExists(const transaction::Transaction* transaction,
         common::ValueVector* pkVector) const;

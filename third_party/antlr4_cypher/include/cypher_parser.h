@@ -12,102 +12,103 @@
 class  CypherParser : public antlr4::Parser {
 public:
   enum {
-    T__0 = 1, T__1 = 2, T__2 = 3, T__3 = 4, T__4 = 5, T__5 = 6, T__6 = 7, 
-    T__7 = 8, T__8 = 9, T__9 = 10, T__10 = 11, T__11 = 12, T__12 = 13, T__13 = 14, 
-    T__14 = 15, T__15 = 16, T__16 = 17, T__17 = 18, T__18 = 19, T__19 = 20, 
-    T__20 = 21, T__21 = 22, T__22 = 23, T__23 = 24, T__24 = 25, T__25 = 26, 
-    T__26 = 27, T__27 = 28, T__28 = 29, T__29 = 30, T__30 = 31, T__31 = 32, 
-    T__32 = 33, T__33 = 34, T__34 = 35, T__35 = 36, T__36 = 37, T__37 = 38, 
-    T__38 = 39, T__39 = 40, T__40 = 41, T__41 = 42, T__42 = 43, T__43 = 44, 
-    T__44 = 45, ACYCLIC = 46, ANY = 47, ADD = 48, ALL = 49, ALTER = 50, 
-    AND = 51, AS = 52, ASC = 53, ASCENDING = 54, ATTACH = 55, BEGIN = 56, 
-    BY = 57, CALL = 58, CASE = 59, CAST = 60, CHECKPOINT = 61, COLUMN = 62, 
-    COMMENT = 63, COMMIT = 64, COMMIT_SKIP_CHECKPOINT = 65, CONTAINS = 66, 
-    COPY = 67, COUNT = 68, CREATE = 69, CYCLE = 70, DATABASE = 71, DBTYPE = 72, 
-    DEFAULT = 73, DELETE = 74, DESC = 75, DESCENDING = 76, DETACH = 77, 
-    DISTINCT = 78, DROP = 79, ELSE = 80, END = 81, ENDS = 82, EXISTS = 83, 
-    EXPLAIN = 84, EXPORT = 85, EXTENSION = 86, FALSE = 87, FROM = 88, FORCE = 89, 
-    GLOB = 90, GRAPH = 91, GROUP = 92, HEADERS = 93, HINT = 94, IMPORT = 95, 
-    IF = 96, IN = 97, INCREMENT = 98, INSTALL = 99, IS = 100, JOIN = 101, 
-    KEY = 102, LIMIT = 103, LOAD = 104, LOGICAL = 105, MACRO = 106, MATCH = 107, 
-    MAXVALUE = 108, MERGE = 109, MINVALUE = 110, MULTI_JOIN = 111, NO = 112, 
-    NODE = 113, NOT = 114, NONE = 115, NULL_ = 116, ON = 117, ONLY = 118, 
-    OPTIONAL = 119, OR = 120, ORDER = 121, PRIMARY = 122, PROFILE = 123, 
-    PROJECT = 124, READ = 125, REL = 126, RENAME = 127, RETURN = 128, ROLLBACK = 129, 
-    ROLLBACK_SKIP_CHECKPOINT = 130, SEQUENCE = 131, SET = 132, SHORTEST = 133, 
-    START = 134, STARTS = 135, STRUCT = 136, TABLE = 137, THEN = 138, TO = 139, 
-    TRAIL = 140, TRANSACTION = 141, TRUE = 142, TYPE = 143, UNION = 144, 
-    UNWIND = 145, UNINSTALL = 146, UPDATE = 147, USE = 148, WHEN = 149, 
-    WHERE = 150, WITH = 151, WRITE = 152, WSHORTEST = 153, XOR = 154, SINGLE = 155, 
-    YIELD = 156, USER = 157, DECIMAL = 158, STAR = 159, L_SKIP = 160, INVALID_NOT_EQUAL = 161, 
-    COLON = 162, MINUS = 163, FACTORIAL = 164, StringLiteral = 165, EscapedChar = 166, 
-    DecimalInteger = 167, HexLetter = 168, HexDigit = 169, Digit = 170, 
-    NonZeroDigit = 171, NonZeroOctDigit = 172, ZeroDigit = 173, ExponentDecimalReal = 174, 
-    RegularDecimalReal = 175, UnescapedSymbolicName = 176, IdentifierStart = 177, 
-    IdentifierPart = 178, EscapedSymbolicName = 179, SP = 180, WHITESPACE = 181, 
-    CypherComment = 182, Unknown = 183
+    T__0 = 1, T__1 = 2, T__2 = 3, T__3 = 4, T__4 = 5, T__5 = 6, T__6 = 7,
+    T__7 = 8, T__8 = 9, T__9 = 10, T__10 = 11, T__11 = 12, T__12 = 13, T__13 = 14,
+    T__14 = 15, T__15 = 16, T__16 = 17, T__17 = 18, T__18 = 19, T__19 = 20,
+    T__20 = 21, T__21 = 22, T__22 = 23, T__23 = 24, T__24 = 25, T__25 = 26,
+    T__26 = 27, T__27 = 28, T__28 = 29, T__29 = 30, T__30 = 31, T__31 = 32,
+    T__32 = 33, T__33 = 34, T__34 = 35, T__35 = 36, T__36 = 37, T__37 = 38,
+    T__38 = 39, T__39 = 40, T__40 = 41, T__41 = 42, T__42 = 43, T__43 = 44,
+    T__44 = 45, ACYCLIC = 46, ANY = 47, ADD = 48, ALL = 49, ALTER = 50,
+    AND = 51, AS = 52, ASC = 53, ASCENDING = 54, ATTACH = 55, BEGIN = 56,
+    BY = 57, CALL = 58, CASE = 59, CAST = 60, CHECKPOINT = 61, COLUMN = 62,
+    COMMENT = 63, COMMIT = 64, COMMIT_SKIP_CHECKPOINT = 65, CONTAINS = 66,
+    COPY = 67, COUNT = 68, CREATE = 69, CYCLE = 70, DATABASE = 71, DBTYPE = 72,
+    DEFAULT = 73, DELETE = 74, DESC = 75, DESCENDING = 76, DETACH = 77,
+    DISTINCT = 78, DROP = 79, ELSE = 80, END = 81, ENDS = 82, EXISTS = 83,
+    EXPLAIN = 84, EXPORT = 85, EXTENSION = 86, FALSE = 87, FROM = 88, FORCE = 89,
+    GLOB = 90, GRAPH = 91, GROUP = 92, HEADERS = 93, HINT = 94, IMPORT = 95,
+    IF = 96, IN = 97, INCREMENT = 98, INSTALL = 99, IS = 100, JOIN = 101,
+    KEY = 102, LIMIT = 103, LOAD = 104, LOGICAL = 105, MACRO = 106, MATCH = 107,
+    MAXVALUE = 108, MERGE = 109, MINVALUE = 110, MULTI_JOIN = 111, NO = 112,
+    NODE = 113, NOT = 114, NONE = 115, NULL_ = 116, ON = 117, ONLY = 118,
+    OPTIONAL = 119, OR = 120, ORDER = 121, PRIMARY = 122, PROFILE = 123,
+    PROJECT = 124, READ = 125, REL = 126, RENAME = 127, RETURN = 128, ROLLBACK = 129,
+    ROLLBACK_SKIP_CHECKPOINT = 130, SEQUENCE = 131, SET = 132, SHORTEST = 133,
+    START = 134, STARTS = 135, STRUCT = 136, TABLE = 137, THEN = 138, TO = 139,
+    TRAIL = 140, TRANSACTION = 141, TRUE = 142, TYPE = 143, UNION = 144,
+    UNWIND = 145, UNINSTALL = 146, UPDATE = 147, USE = 148, WHEN = 149,
+    WHERE = 150, WITH = 151, WRITE = 152, WSHORTEST = 153, XOR = 154, SINGLE = 155,
+    YIELD = 156, USER = 157, DECIMAL = 158, STAR = 159, L_SKIP = 160, INVALID_NOT_EQUAL = 161,
+    COLON = 162, MINUS = 163, FACTORIAL = 164, StringLiteral = 165, EscapedChar = 166,
+    DecimalInteger = 167, HexLetter = 168, HexDigit = 169, Digit = 170,
+    NonZeroDigit = 171, NonZeroOctDigit = 172, ZeroDigit = 173, ExponentDecimalReal = 174,
+    RegularDecimalReal = 175, UnescapedSymbolicName = 176, IdentifierStart = 177,
+    IdentifierPart = 178, EscapedSymbolicName = 179, SP = 180, WHITESPACE = 181,
+    CypherComment = 182, Unknown = 183, VACUUM = 184
   };
 
   enum {
-    RuleKu_Statements = 0, RuleOC_Cypher = 1, RuleOC_Statement = 2, RuleKU_CopyFrom = 3, 
-    RuleKU_ColumnNames = 4, RuleKU_ScanSource = 5, RuleKU_CopyFromByColumn = 6, 
-    RuleKU_CopyTO = 7, RuleKU_ExportDatabase = 8, RuleKU_ImportDatabase = 9, 
-    RuleKU_AttachDatabase = 10, RuleKU_Option = 11, RuleKU_Options = 12, 
-    RuleKU_DetachDatabase = 13, RuleKU_UseDatabase = 14, RuleKU_StandaloneCall = 15, 
-    RuleKU_CommentOn = 16, RuleKU_CreateMacro = 17, RuleKU_PositionalArgs = 18, 
-    RuleKU_DefaultArg = 19, RuleKU_FilePaths = 20, RuleKU_IfNotExists = 21, 
-    RuleKU_CreateNodeTable = 22, RuleKU_CreateRelTable = 23, RuleKU_FromToConnections = 24, 
-    RuleKU_FromToConnection = 25, RuleKU_CreateSequence = 26, RuleKU_CreateType = 27, 
-    RuleKU_SequenceOptions = 28, RuleKU_CreateUser = 29, RuleKU_IncrementBy = 30, 
-    RuleKU_MinValue = 31, RuleKU_MaxValue = 32, RuleKU_StartWith = 33, RuleKU_Cycle = 34, 
-    RuleKU_IfExists = 35, RuleKU_Drop = 36, RuleKU_AlterTable = 37, RuleKU_AlterOptions = 38, 
-    RuleKU_AddProperty = 39, RuleKU_Default = 40, RuleKU_DropProperty = 41, 
-    RuleKU_RenameTable = 42, RuleKU_RenameProperty = 43, RuleKU_AddFromToConnection = 44, 
-    RuleKU_DropFromToConnection = 45, RuleKU_ColumnDefinitions = 46, RuleKU_ColumnDefinition = 47, 
-    RuleKU_PropertyDefinitions = 48, RuleKU_PropertyDefinition = 49, RuleKU_CreateNodeConstraint = 50, 
-    RuleKU_DataType = 51, RuleKU_ListIdentifiers = 52, RuleKU_ListIdentifier = 53, 
-    RuleOC_AnyCypherOption = 54, RuleOC_Explain = 55, RuleOC_Profile = 56, 
-    RuleKU_Transaction = 57, RuleKU_Extension = 58, RuleKU_LoadExtension = 59, 
-    RuleKU_InstallExtension = 60, RuleKU_UninstallExtension = 61, RuleKU_UpdateExtension = 62, 
-    RuleOC_Query = 63, RuleOC_RegularQuery = 64, RuleOC_Union = 65, RuleOC_SingleQuery = 66, 
-    RuleOC_SinglePartQuery = 67, RuleOC_MultiPartQuery = 68, RuleKU_QueryPart = 69, 
-    RuleOC_UpdatingClause = 70, RuleOC_ReadingClause = 71, RuleKU_LoadFrom = 72, 
-    RuleOC_YieldItem = 73, RuleOC_YieldItems = 74, RuleKU_InQueryCall = 75, 
-    RuleOC_Match = 76, RuleKU_Hint = 77, RuleKU_JoinNode = 78, RuleOC_Unwind = 79, 
-    RuleOC_Create = 80, RuleOC_Merge = 81, RuleOC_MergeAction = 82, RuleOC_Set = 83, 
-    RuleOC_SetItem = 84, RuleOC_Delete = 85, RuleOC_With = 86, RuleOC_Return = 87, 
-    RuleOC_ProjectionBody = 88, RuleOC_ProjectionItems = 89, RuleOC_ProjectionItem = 90, 
-    RuleOC_Order = 91, RuleOC_Skip = 92, RuleOC_Limit = 93, RuleOC_SortItem = 94, 
-    RuleOC_Where = 95, RuleOC_Pattern = 96, RuleOC_PatternPart = 97, RuleOC_AnonymousPatternPart = 98, 
-    RuleOC_PatternElement = 99, RuleOC_NodePattern = 100, RuleOC_PatternElementChain = 101, 
-    RuleOC_RelationshipPattern = 102, RuleOC_RelationshipDetail = 103, RuleKU_Properties = 104, 
-    RuleOC_RelationshipTypes = 105, RuleOC_NodeLabels = 106, RuleOC_NodeLabel = 107, 
-    RuleKU_RecursiveDetail = 108, RuleKU_RecursiveType = 109, RuleOC_RangeLiteral = 110, 
-    RuleKU_RecursiveComprehension = 111, RuleKU_RecursiveProjectionItems = 112, 
-    RuleOC_LowerBound = 113, RuleOC_UpperBound = 114, RuleOC_LabelName = 115, 
-    RuleOC_RelTypeName = 116, RuleOC_Expression = 117, RuleOC_OrExpression = 118, 
-    RuleOC_XorExpression = 119, RuleOC_AndExpression = 120, RuleOC_NotExpression = 121, 
-    RuleOC_ComparisonExpression = 122, RuleKU_ComparisonOperator = 123, 
-    RuleKU_BitwiseOrOperatorExpression = 124, RuleKU_BitwiseAndOperatorExpression = 125, 
-    RuleKU_BitShiftOperatorExpression = 126, RuleKU_BitShiftOperator = 127, 
-    RuleOC_AddOrSubtractExpression = 128, RuleKU_AddOrSubtractOperator = 129, 
-    RuleOC_MultiplyDivideModuloExpression = 130, RuleKU_MultiplyDivideModuloOperator = 131, 
-    RuleOC_PowerOfExpression = 132, RuleOC_StringListNullOperatorExpression = 133, 
-    RuleOC_ListOperatorExpression = 134, RuleOC_StringOperatorExpression = 135, 
-    RuleOC_RegularExpression = 136, RuleOC_NullOperatorExpression = 137, 
-    RuleOC_UnaryAddSubtractOrFactorialExpression = 138, RuleOC_PropertyOrLabelsExpression = 139, 
-    RuleOC_Atom = 140, RuleOC_Quantifier = 141, RuleOC_FilterExpression = 142, 
-    RuleOC_IdInColl = 143, RuleOC_Literal = 144, RuleOC_BooleanLiteral = 145, 
-    RuleOC_ListLiteral = 146, RuleKU_ListEntry = 147, RuleKU_StructLiteral = 148, 
-    RuleKU_StructField = 149, RuleOC_ParenthesizedExpression = 150, RuleOC_FunctionInvocation = 151, 
-    RuleOC_FunctionName = 152, RuleKU_FunctionParameter = 153, RuleKU_LambdaParameter = 154, 
-    RuleKU_LambdaVars = 155, RuleOC_PathPatterns = 156, RuleOC_ExistCountSubquery = 157, 
-    RuleOC_PropertyLookup = 158, RuleOC_CaseExpression = 159, RuleOC_CaseAlternative = 160, 
-    RuleOC_Variable = 161, RuleOC_NumberLiteral = 162, RuleOC_Parameter = 163, 
-    RuleOC_PropertyExpression = 164, RuleOC_PropertyKeyName = 165, RuleOC_IntegerLiteral = 166, 
-    RuleOC_DoubleLiteral = 167, RuleOC_SchemaName = 168, RuleOC_SymbolicName = 169, 
-    RuleKU_NonReservedKeywords = 170, RuleOC_LeftArrowHead = 171, RuleOC_RightArrowHead = 172, 
-    RuleOC_Dash = 173
+    RuleKu_Statements = 0, RuleOC_Cypher = 1, RuleOC_Statement = 2, RuleKU_CopyFrom = 3,
+    RuleKU_ColumnNames = 4, RuleKU_ScanSource = 5, RuleKU_CopyFromByColumn = 6,
+    RuleKU_CopyTO = 7, RuleKU_ExportDatabase = 8, RuleKU_ImportDatabase = 9,
+    RuleKU_AttachDatabase = 10, RuleKU_Option = 11, RuleKU_Options = 12,
+    RuleKU_DetachDatabase = 13, RuleKU_UseDatabase = 14, RuleKU_Vacuum = 15,
+    RuleKU_StandaloneCall = 16, RuleKU_CommentOn = 17, RuleKU_CreateMacro = 18,
+    RuleKU_PositionalArgs = 19, RuleKU_DefaultArg = 20, RuleKU_FilePaths = 21,
+    RuleKU_IfNotExists = 22, RuleKU_CreateNodeTable = 23, RuleKU_CreateRelTable = 24,
+    RuleKU_FromToConnections = 25, RuleKU_FromToConnection = 26, RuleKU_CreateSequence = 27,
+    RuleKU_CreateType = 28, RuleKU_SequenceOptions = 29, RuleKU_CreateUser = 30,
+    RuleKU_IncrementBy = 31, RuleKU_MinValue = 32, RuleKU_MaxValue = 33,
+    RuleKU_StartWith = 34, RuleKU_Cycle = 35, RuleKU_IfExists = 36, RuleKU_Drop = 37,
+    RuleKU_AlterTable = 38, RuleKU_AlterOptions = 39, RuleKU_AddProperty = 40,
+    RuleKU_Default = 41, RuleKU_DropProperty = 42, RuleKU_RenameTable = 43,
+    RuleKU_RenameProperty = 44, RuleKU_AddFromToConnection = 45, RuleKU_DropFromToConnection = 46,
+    RuleKU_ColumnDefinitions = 47, RuleKU_ColumnDefinition = 48, RuleKU_PropertyDefinitions = 49,
+    RuleKU_PropertyDefinition = 50, RuleKU_CreateNodeConstraint = 51, RuleKU_DataType = 52,
+    RuleKU_ListIdentifiers = 53, RuleKU_ListIdentifier = 54, RuleOC_AnyCypherOption = 55,
+    RuleOC_Explain = 56, RuleOC_Profile = 57, RuleKU_Transaction = 58, RuleKU_Extension = 59,
+    RuleKU_LoadExtension = 60, RuleKU_InstallExtension = 61, RuleKU_UninstallExtension = 62,
+    RuleKU_UpdateExtension = 63, RuleOC_Query = 64, RuleOC_RegularQuery = 65,
+    RuleOC_Union = 66, RuleOC_SingleQuery = 67, RuleOC_SinglePartQuery = 68,
+    RuleOC_MultiPartQuery = 69, RuleKU_QueryPart = 70, RuleOC_UpdatingClause = 71,
+    RuleOC_ReadingClause = 72, RuleKU_LoadFrom = 73, RuleOC_YieldItem = 74,
+    RuleOC_YieldItems = 75, RuleKU_InQueryCall = 76, RuleOC_Match = 77,
+    RuleKU_Hint = 78, RuleKU_JoinNode = 79, RuleOC_Unwind = 80, RuleOC_Create = 81,
+    RuleOC_Merge = 82, RuleOC_MergeAction = 83, RuleOC_Set = 84, RuleOC_SetItem = 85,
+    RuleOC_Delete = 86, RuleOC_With = 87, RuleOC_Return = 88, RuleOC_ProjectionBody = 89,
+    RuleOC_ProjectionItems = 90, RuleOC_ProjectionItem = 91, RuleOC_Order = 92,
+    RuleOC_Skip = 93, RuleOC_Limit = 94, RuleOC_SortItem = 95, RuleOC_Where = 96,
+    RuleOC_Pattern = 97, RuleOC_PatternPart = 98, RuleOC_AnonymousPatternPart = 99,
+    RuleOC_PatternElement = 100, RuleOC_NodePattern = 101, RuleOC_PatternElementChain = 102,
+    RuleOC_RelationshipPattern = 103, RuleOC_RelationshipDetail = 104, RuleKU_Properties = 105,
+    RuleOC_RelationshipTypes = 106, RuleOC_NodeLabels = 107, RuleOC_NodeLabel = 108,
+    RuleKU_RecursiveDetail = 109, RuleKU_RecursiveType = 110, RuleOC_RangeLiteral = 111,
+    RuleKU_RecursiveComprehension = 112, RuleKU_RecursiveProjectionItems = 113,
+    RuleOC_LowerBound = 114, RuleOC_UpperBound = 115, RuleOC_LabelName = 116,
+    RuleOC_RelTypeName = 117, RuleOC_Expression = 118, RuleOC_OrExpression = 119,
+    RuleOC_XorExpression = 120, RuleOC_AndExpression = 121, RuleOC_NotExpression = 122,
+    RuleOC_ComparisonExpression = 123, RuleKU_ComparisonOperator = 124,
+    RuleKU_BitwiseOrOperatorExpression = 125, RuleKU_BitwiseAndOperatorExpression = 126,
+    RuleKU_BitShiftOperatorExpression = 127, RuleKU_BitShiftOperator = 128,
+    RuleOC_AddOrSubtractExpression = 129, RuleKU_AddOrSubtractOperator = 130,
+    RuleOC_MultiplyDivideModuloExpression = 131, RuleKU_MultiplyDivideModuloOperator = 132,
+    RuleOC_PowerOfExpression = 133, RuleOC_StringListNullOperatorExpression = 134,
+    RuleOC_ListOperatorExpression = 135, RuleOC_StringOperatorExpression = 136,
+    RuleOC_RegularExpression = 137, RuleOC_NullOperatorExpression = 138,
+    RuleOC_UnaryAddSubtractOrFactorialExpression = 139, RuleOC_PropertyOrLabelsExpression = 140,
+    RuleOC_Atom = 141, RuleOC_Quantifier = 142, RuleOC_FilterExpression = 143,
+    RuleOC_IdInColl = 144, RuleOC_Literal = 145, RuleOC_BooleanLiteral = 146,
+    RuleOC_ListLiteral = 147, RuleKU_ListEntry = 148, RuleKU_StructLiteral = 149,
+    RuleKU_StructField = 150, RuleOC_ParenthesizedExpression = 151, RuleOC_FunctionInvocation = 152,
+    RuleOC_FunctionName = 153, RuleKU_FunctionParameter = 154, RuleKU_LambdaParameter = 155,
+    RuleKU_LambdaVars = 156, RuleOC_PathPatterns = 157, RuleOC_ExistCountSubquery = 158,
+    RuleOC_PropertyLookup = 159, RuleOC_CaseExpression = 160, RuleOC_CaseAlternative = 161,
+    RuleOC_Variable = 162, RuleOC_NumberLiteral = 163, RuleOC_Parameter = 164,
+    RuleOC_PropertyExpression = 165, RuleOC_PropertyKeyName = 166, RuleOC_IntegerLiteral = 167,
+    RuleOC_DoubleLiteral = 168, RuleOC_SchemaName = 169, RuleOC_SymbolicName = 170,
+    RuleKU_NonReservedKeywords = 171, RuleOC_LeftArrowHead = 172, RuleOC_RightArrowHead = 173,
+    RuleOC_Dash = 174
   };
 
   explicit CypherParser(antlr4::TokenStream *input);
@@ -142,6 +143,7 @@ public:
   class KU_OptionsContext;
   class KU_DetachDatabaseContext;
   class KU_UseDatabaseContext;
+  class KU_VacuumContext;
   class KU_StandaloneCallContext;
   class KU_CommentOnContext;
   class KU_CreateMacroContext;
@@ -300,7 +302,7 @@ public:
   class KU_NonReservedKeywordsContext;
   class OC_LeftArrowHeadContext;
   class OC_RightArrowHeadContext;
-  class OC_DashContext; 
+  class OC_DashContext;
 
   class  Ku_StatementsContext : public antlr4::ParserRuleContext {
   public:
@@ -312,7 +314,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   Ku_StatementsContext* ku_Statements();
@@ -326,7 +328,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_CypherContext* oC_Cypher();
@@ -356,8 +358,9 @@ public:
     KU_AttachDatabaseContext *kU_AttachDatabase();
     KU_DetachDatabaseContext *kU_DetachDatabase();
     KU_UseDatabaseContext *kU_UseDatabase();
+    KU_VacuumContext *kU_Vacuum();
 
-   
+
   };
 
   OC_StatementContext* oC_Statement();
@@ -375,7 +378,7 @@ public:
     KU_ColumnNamesContext *kU_ColumnNames();
     KU_OptionsContext *kU_Options();
 
-   
+
   };
 
   KU_CopyFromContext* kU_CopyFrom();
@@ -389,7 +392,7 @@ public:
     std::vector<OC_SchemaNameContext *> oC_SchemaName();
     OC_SchemaNameContext* oC_SchemaName(size_t i);
 
-   
+
   };
 
   KU_ColumnNamesContext* kU_ColumnNames();
@@ -407,7 +410,7 @@ public:
     OC_SchemaNameContext *oC_SchemaName();
     OC_FunctionInvocationContext *oC_FunctionInvocation();
 
-   
+
   };
 
   KU_ScanSourceContext* kU_ScanSource();
@@ -426,7 +429,7 @@ public:
     antlr4::tree::TerminalNode *BY();
     antlr4::tree::TerminalNode *COLUMN();
 
-   
+
   };
 
   KU_CopyFromByColumnContext* kU_CopyFromByColumn();
@@ -443,7 +446,7 @@ public:
     antlr4::tree::TerminalNode *StringLiteral();
     KU_OptionsContext *kU_Options();
 
-   
+
   };
 
   KU_CopyTOContext* kU_CopyTO();
@@ -459,7 +462,7 @@ public:
     antlr4::tree::TerminalNode *StringLiteral();
     KU_OptionsContext *kU_Options();
 
-   
+
   };
 
   KU_ExportDatabaseContext* kU_ExportDatabase();
@@ -474,7 +477,7 @@ public:
     antlr4::tree::TerminalNode *DATABASE();
     antlr4::tree::TerminalNode *StringLiteral();
 
-   
+
   };
 
   KU_ImportDatabaseContext* kU_ImportDatabase();
@@ -493,7 +496,7 @@ public:
     OC_SchemaNameContext *oC_SchemaName();
     KU_OptionsContext *kU_Options();
 
-   
+
   };
 
   KU_AttachDatabaseContext* kU_AttachDatabase();
@@ -507,7 +510,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_OptionContext* kU_Option();
@@ -521,7 +524,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_OptionsContext* kU_Options();
@@ -534,7 +537,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_SchemaNameContext *oC_SchemaName();
 
-   
+
   };
 
   KU_DetachDatabaseContext* kU_DetachDatabase();
@@ -547,10 +550,23 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_SchemaNameContext *oC_SchemaName();
 
-   
+
   };
 
   KU_UseDatabaseContext* kU_UseDatabase();
+
+  class  KU_VacuumContext : public antlr4::ParserRuleContext {
+  public:
+    KU_VacuumContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *VACUUM();
+    antlr4::tree::TerminalNode *SP();
+    OC_SchemaNameContext *oC_SchemaName();
+
+
+  };
+
+  KU_VacuumContext* kU_Vacuum();
 
   class  KU_StandaloneCallContext : public antlr4::ParserRuleContext {
   public:
@@ -563,7 +579,7 @@ public:
     OC_ExpressionContext *oC_Expression();
     OC_FunctionInvocationContext *oC_FunctionInvocation();
 
-   
+
   };
 
   KU_StandaloneCallContext* kU_StandaloneCall();
@@ -581,7 +597,7 @@ public:
     antlr4::tree::TerminalNode *IS();
     antlr4::tree::TerminalNode *StringLiteral();
 
-   
+
   };
 
   KU_CommentOnContext* kU_CommentOn();
@@ -601,7 +617,7 @@ public:
     std::vector<KU_DefaultArgContext *> kU_DefaultArg();
     KU_DefaultArgContext* kU_DefaultArg(size_t i);
 
-   
+
   };
 
   KU_CreateMacroContext* kU_CreateMacro();
@@ -615,7 +631,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_PositionalArgsContext* kU_PositionalArgs();
@@ -630,7 +646,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_DefaultArgContext* kU_DefaultArg();
@@ -645,7 +661,7 @@ public:
     antlr4::tree::TerminalNode* SP(size_t i);
     antlr4::tree::TerminalNode *GLOB();
 
-   
+
   };
 
   KU_FilePathsContext* kU_FilePaths();
@@ -660,7 +676,7 @@ public:
     antlr4::tree::TerminalNode *NOT();
     antlr4::tree::TerminalNode *EXISTS();
 
-   
+
   };
 
   KU_IfNotExistsContext* kU_IfNotExists();
@@ -681,7 +697,7 @@ public:
     KU_IfNotExistsContext *kU_IfNotExists();
     KU_CreateNodeConstraintContext *kU_CreateNodeConstraint();
 
-   
+
   };
 
   KU_CreateNodeTableContext* kU_CreateNodeTable();
@@ -706,7 +722,7 @@ public:
     KU_PropertyDefinitionsContext *kU_PropertyDefinitions();
     OC_SymbolicNameContext *oC_SymbolicName();
 
-   
+
   };
 
   KU_CreateRelTableContext* kU_CreateRelTable();
@@ -720,7 +736,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_FromToConnectionsContext* kU_FromToConnections();
@@ -736,7 +752,7 @@ public:
     OC_SchemaNameContext* oC_SchemaName(size_t i);
     antlr4::tree::TerminalNode *TO();
 
-   
+
   };
 
   KU_FromToConnectionContext* kU_FromToConnection();
@@ -754,7 +770,7 @@ public:
     std::vector<KU_SequenceOptionsContext *> kU_SequenceOptions();
     KU_SequenceOptionsContext* kU_SequenceOptions(size_t i);
 
-   
+
   };
 
   KU_CreateSequenceContext* kU_CreateSequence();
@@ -771,7 +787,7 @@ public:
     antlr4::tree::TerminalNode *AS();
     KU_DataTypeContext *kU_DataType();
 
-   
+
   };
 
   KU_CreateTypeContext* kU_CreateType();
@@ -786,7 +802,7 @@ public:
     KU_StartWithContext *kU_StartWith();
     KU_CycleContext *kU_Cycle();
 
-   
+
   };
 
   KU_SequenceOptionsContext* kU_SequenceOptions();
@@ -802,7 +818,7 @@ public:
     OC_VariableContext *oC_Variable();
     KU_IfNotExistsContext *kU_IfNotExists();
 
-   
+
   };
 
   KU_CreateUserContext* kU_CreateUser();
@@ -818,7 +834,7 @@ public:
     antlr4::tree::TerminalNode *BY();
     antlr4::tree::TerminalNode *MINUS();
 
-   
+
   };
 
   KU_IncrementByContext* kU_IncrementBy();
@@ -833,7 +849,7 @@ public:
     OC_IntegerLiteralContext *oC_IntegerLiteral();
     antlr4::tree::TerminalNode *MINUS();
 
-   
+
   };
 
   KU_MinValueContext* kU_MinValue();
@@ -848,7 +864,7 @@ public:
     OC_IntegerLiteralContext *oC_IntegerLiteral();
     antlr4::tree::TerminalNode *MINUS();
 
-   
+
   };
 
   KU_MaxValueContext* kU_MaxValue();
@@ -864,7 +880,7 @@ public:
     antlr4::tree::TerminalNode *WITH();
     antlr4::tree::TerminalNode *MINUS();
 
-   
+
   };
 
   KU_StartWithContext* kU_StartWith();
@@ -877,7 +893,7 @@ public:
     antlr4::tree::TerminalNode *NO();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   KU_CycleContext* kU_Cycle();
@@ -890,7 +906,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     antlr4::tree::TerminalNode *EXISTS();
 
-   
+
   };
 
   KU_IfExistsContext* kU_IfExists();
@@ -907,7 +923,7 @@ public:
     antlr4::tree::TerminalNode *SEQUENCE();
     KU_IfExistsContext *kU_IfExists();
 
-   
+
   };
 
   KU_DropContext* kU_Drop();
@@ -923,7 +939,7 @@ public:
     OC_SchemaNameContext *oC_SchemaName();
     KU_AlterOptionsContext *kU_AlterOptions();
 
-   
+
   };
 
   KU_AlterTableContext* kU_AlterTable();
@@ -939,7 +955,7 @@ public:
     KU_AddFromToConnectionContext *kU_AddFromToConnection();
     KU_DropFromToConnectionContext *kU_DropFromToConnection();
 
-   
+
   };
 
   KU_AlterOptionsContext* kU_AlterOptions();
@@ -956,7 +972,7 @@ public:
     KU_IfNotExistsContext *kU_IfNotExists();
     KU_DefaultContext *kU_Default();
 
-   
+
   };
 
   KU_AddPropertyContext* kU_AddProperty();
@@ -969,7 +985,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_ExpressionContext *oC_Expression();
 
-   
+
   };
 
   KU_DefaultContext* kU_Default();
@@ -984,7 +1000,7 @@ public:
     OC_PropertyKeyNameContext *oC_PropertyKeyName();
     KU_IfExistsContext *kU_IfExists();
 
-   
+
   };
 
   KU_DropPropertyContext* kU_DropProperty();
@@ -999,7 +1015,7 @@ public:
     antlr4::tree::TerminalNode *TO();
     OC_SchemaNameContext *oC_SchemaName();
 
-   
+
   };
 
   KU_RenameTableContext* kU_RenameTable();
@@ -1015,7 +1031,7 @@ public:
     OC_PropertyKeyNameContext* oC_PropertyKeyName(size_t i);
     antlr4::tree::TerminalNode *TO();
 
-   
+
   };
 
   KU_RenamePropertyContext* kU_RenameProperty();
@@ -1030,7 +1046,7 @@ public:
     KU_FromToConnectionContext *kU_FromToConnection();
     KU_IfNotExistsContext *kU_IfNotExists();
 
-   
+
   };
 
   KU_AddFromToConnectionContext* kU_AddFromToConnection();
@@ -1045,7 +1061,7 @@ public:
     KU_FromToConnectionContext *kU_FromToConnection();
     KU_IfExistsContext *kU_IfExists();
 
-   
+
   };
 
   KU_DropFromToConnectionContext* kU_DropFromToConnection();
@@ -1059,7 +1075,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_ColumnDefinitionsContext* kU_ColumnDefinitions();
@@ -1072,7 +1088,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     KU_DataTypeContext *kU_DataType();
 
-   
+
   };
 
   KU_ColumnDefinitionContext* kU_ColumnDefinition();
@@ -1086,7 +1102,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_PropertyDefinitionsContext* kU_PropertyDefinitions();
@@ -1102,7 +1118,7 @@ public:
     antlr4::tree::TerminalNode *PRIMARY();
     antlr4::tree::TerminalNode *KEY();
 
-   
+
   };
 
   KU_PropertyDefinitionContext* kU_PropertyDefinition();
@@ -1117,7 +1133,7 @@ public:
     antlr4::tree::TerminalNode *KEY();
     OC_PropertyKeyNameContext *oC_PropertyKeyName();
 
-   
+
   };
 
   KU_CreateNodeConstraintContext* kU_CreateNodeConstraint();
@@ -1139,7 +1155,7 @@ public:
     OC_IntegerLiteralContext* oC_IntegerLiteral(size_t i);
     KU_ListIdentifiersContext *kU_ListIdentifiers();
 
-   
+
   };
 
   KU_DataTypeContext* kU_DataType();
@@ -1151,7 +1167,7 @@ public:
     std::vector<KU_ListIdentifierContext *> kU_ListIdentifier();
     KU_ListIdentifierContext* kU_ListIdentifier(size_t i);
 
-   
+
   };
 
   KU_ListIdentifiersContext* kU_ListIdentifiers();
@@ -1162,7 +1178,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_IntegerLiteralContext *oC_IntegerLiteral();
 
-   
+
   };
 
   KU_ListIdentifierContext* kU_ListIdentifier();
@@ -1174,7 +1190,7 @@ public:
     OC_ExplainContext *oC_Explain();
     OC_ProfileContext *oC_Profile();
 
-   
+
   };
 
   OC_AnyCypherOptionContext* oC_AnyCypherOption();
@@ -1187,7 +1203,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     antlr4::tree::TerminalNode *LOGICAL();
 
-   
+
   };
 
   OC_ExplainContext* oC_Explain();
@@ -1198,7 +1214,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *PROFILE();
 
-   
+
   };
 
   OC_ProfileContext* oC_Profile();
@@ -1217,7 +1233,7 @@ public:
     antlr4::tree::TerminalNode *ROLLBACK();
     antlr4::tree::TerminalNode *CHECKPOINT();
 
-   
+
   };
 
   KU_TransactionContext* kU_Transaction();
@@ -1231,7 +1247,7 @@ public:
     KU_UninstallExtensionContext *kU_UninstallExtension();
     KU_UpdateExtensionContext *kU_UpdateExtension();
 
-   
+
   };
 
   KU_ExtensionContext* kU_Extension();
@@ -1247,7 +1263,7 @@ public:
     OC_VariableContext *oC_Variable();
     antlr4::tree::TerminalNode *EXTENSION();
 
-   
+
   };
 
   KU_LoadExtensionContext* kU_LoadExtension();
@@ -1264,7 +1280,7 @@ public:
     antlr4::tree::TerminalNode *FROM();
     antlr4::tree::TerminalNode *StringLiteral();
 
-   
+
   };
 
   KU_InstallExtensionContext* kU_InstallExtension();
@@ -1277,7 +1293,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_VariableContext *oC_Variable();
 
-   
+
   };
 
   KU_UninstallExtensionContext* kU_UninstallExtension();
@@ -1290,7 +1306,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_VariableContext *oC_Variable();
 
-   
+
   };
 
   KU_UpdateExtensionContext* kU_UpdateExtension();
@@ -1301,7 +1317,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_RegularQueryContext *oC_RegularQuery();
 
-   
+
   };
 
   OC_QueryContext* oC_Query();
@@ -1318,7 +1334,7 @@ public:
     std::vector<OC_ReturnContext *> oC_Return();
     OC_ReturnContext* oC_Return(size_t i);
 
-   
+
   };
 
   OC_RegularQueryContext* oC_RegularQuery();
@@ -1333,7 +1349,7 @@ public:
     antlr4::tree::TerminalNode *ALL();
     OC_SingleQueryContext *oC_SingleQuery();
 
-   
+
   };
 
   OC_UnionContext* oC_Union();
@@ -1345,7 +1361,7 @@ public:
     OC_SinglePartQueryContext *oC_SinglePartQuery();
     OC_MultiPartQueryContext *oC_MultiPartQuery();
 
-   
+
   };
 
   OC_SingleQueryContext* oC_SingleQuery();
@@ -1362,7 +1378,7 @@ public:
     std::vector<OC_UpdatingClauseContext *> oC_UpdatingClause();
     OC_UpdatingClauseContext* oC_UpdatingClause(size_t i);
 
-   
+
   };
 
   OC_SinglePartQueryContext* oC_SinglePartQuery();
@@ -1377,7 +1393,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_MultiPartQueryContext* oC_MultiPartQuery();
@@ -1394,7 +1410,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_QueryPartContext* kU_QueryPart();
@@ -1408,7 +1424,7 @@ public:
     OC_SetContext *oC_Set();
     OC_DeleteContext *oC_Delete();
 
-   
+
   };
 
   OC_UpdatingClauseContext* oC_UpdatingClause();
@@ -1422,7 +1438,7 @@ public:
     KU_InQueryCallContext *kU_InQueryCall();
     KU_LoadFromContext *kU_LoadFrom();
 
-   
+
   };
 
   OC_ReadingClauseContext* oC_ReadingClause();
@@ -1442,7 +1458,7 @@ public:
     KU_OptionsContext *kU_Options();
     OC_WhereContext *oC_Where();
 
-   
+
   };
 
   KU_LoadFromContext* kU_LoadFrom();
@@ -1457,7 +1473,7 @@ public:
     antlr4::tree::TerminalNode* SP(size_t i);
     antlr4::tree::TerminalNode *AS();
 
-   
+
   };
 
   OC_YieldItemContext* oC_YieldItem();
@@ -1471,7 +1487,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_YieldItemsContext* oC_YieldItems();
@@ -1488,7 +1504,7 @@ public:
     antlr4::tree::TerminalNode *YIELD();
     OC_YieldItemsContext *oC_YieldItems();
 
-   
+
   };
 
   KU_InQueryCallContext* kU_InQueryCall();
@@ -1505,7 +1521,7 @@ public:
     OC_WhereContext *oC_Where();
     KU_HintContext *kU_Hint();
 
-   
+
   };
 
   OC_MatchContext* oC_Match();
@@ -1518,7 +1534,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     KU_JoinNodeContext *kU_JoinNode();
 
-   
+
   };
 
   KU_HintContext* kU_Hint();
@@ -1537,7 +1553,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> MULTI_JOIN();
     antlr4::tree::TerminalNode* MULTI_JOIN(size_t i);
 
-   
+
   };
 
   KU_JoinNodeContext* kU_JoinNode();
@@ -1553,7 +1569,7 @@ public:
     antlr4::tree::TerminalNode *AS();
     OC_VariableContext *oC_Variable();
 
-   
+
   };
 
   OC_UnwindContext* oC_Unwind();
@@ -1566,7 +1582,7 @@ public:
     OC_PatternContext *oC_Pattern();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_CreateContext* oC_Create();
@@ -1582,7 +1598,7 @@ public:
     std::vector<OC_MergeActionContext *> oC_MergeAction();
     OC_MergeActionContext* oC_MergeAction(size_t i);
 
-   
+
   };
 
   OC_MergeContext* oC_Merge();
@@ -1598,7 +1614,7 @@ public:
     OC_SetContext *oC_Set();
     antlr4::tree::TerminalNode *CREATE();
 
-   
+
   };
 
   OC_MergeActionContext* oC_MergeAction();
@@ -1613,7 +1629,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_SetContext* oC_Set();
@@ -1627,7 +1643,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_SetItemContext* oC_SetItem();
@@ -1643,7 +1659,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_DeleteContext* oC_Delete();
@@ -1657,7 +1673,7 @@ public:
     OC_WhereContext *oC_Where();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_WithContext* oC_With();
@@ -1669,7 +1685,7 @@ public:
     antlr4::tree::TerminalNode *RETURN();
     OC_ProjectionBodyContext *oC_ProjectionBody();
 
-   
+
   };
 
   OC_ReturnContext* oC_Return();
@@ -1686,7 +1702,7 @@ public:
     OC_SkipContext *oC_Skip();
     OC_LimitContext *oC_Limit();
 
-   
+
   };
 
   OC_ProjectionBodyContext* oC_ProjectionBody();
@@ -1701,7 +1717,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_ProjectionItemsContext* oC_ProjectionItems();
@@ -1716,7 +1732,7 @@ public:
     antlr4::tree::TerminalNode *AS();
     OC_VariableContext *oC_Variable();
 
-   
+
   };
 
   OC_ProjectionItemContext* oC_ProjectionItem();
@@ -1732,7 +1748,7 @@ public:
     std::vector<OC_SortItemContext *> oC_SortItem();
     OC_SortItemContext* oC_SortItem(size_t i);
 
-   
+
   };
 
   OC_OrderContext* oC_Order();
@@ -1745,7 +1761,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_ExpressionContext *oC_Expression();
 
-   
+
   };
 
   OC_SkipContext* oC_Skip();
@@ -1758,7 +1774,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_ExpressionContext *oC_Expression();
 
-   
+
   };
 
   OC_LimitContext* oC_Limit();
@@ -1774,7 +1790,7 @@ public:
     antlr4::tree::TerminalNode *DESC();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_SortItemContext* oC_SortItem();
@@ -1787,7 +1803,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_ExpressionContext *oC_Expression();
 
-   
+
   };
 
   OC_WhereContext* oC_Where();
@@ -1801,7 +1817,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_PatternContext* oC_Pattern();
@@ -1815,7 +1831,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_PatternPartContext* oC_PatternPart();
@@ -1826,7 +1842,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_PatternElementContext *oC_PatternElement();
 
-   
+
   };
 
   OC_AnonymousPatternPartContext* oC_AnonymousPatternPart();
@@ -1842,7 +1858,7 @@ public:
     antlr4::tree::TerminalNode* SP(size_t i);
     OC_PatternElementContext *oC_PatternElement();
 
-   
+
   };
 
   OC_PatternElementContext* oC_PatternElement();
@@ -1857,7 +1873,7 @@ public:
     OC_NodeLabelsContext *oC_NodeLabels();
     KU_PropertiesContext *kU_Properties();
 
-   
+
   };
 
   OC_NodePatternContext* oC_NodePattern();
@@ -1870,7 +1886,7 @@ public:
     OC_NodePatternContext *oC_NodePattern();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_PatternElementChainContext* oC_PatternElementChain();
@@ -1887,7 +1903,7 @@ public:
     OC_RelationshipDetailContext *oC_RelationshipDetail();
     OC_RightArrowHeadContext *oC_RightArrowHead();
 
-   
+
   };
 
   OC_RelationshipPatternContext* oC_RelationshipPattern();
@@ -1903,7 +1919,7 @@ public:
     KU_RecursiveDetailContext *kU_RecursiveDetail();
     KU_PropertiesContext *kU_Properties();
 
-   
+
   };
 
   OC_RelationshipDetailContext* oC_RelationshipDetail();
@@ -1921,7 +1937,7 @@ public:
     std::vector<OC_ExpressionContext *> oC_Expression();
     OC_ExpressionContext* oC_Expression(size_t i);
 
-   
+
   };
 
   KU_PropertiesContext* kU_Properties();
@@ -1937,7 +1953,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_RelationshipTypesContext* oC_RelationshipTypes();
@@ -1951,7 +1967,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_NodeLabelsContext* oC_NodeLabels();
@@ -1964,7 +1980,7 @@ public:
     OC_LabelNameContext *oC_LabelName();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_NodeLabelContext* oC_NodeLabel();
@@ -1980,7 +1996,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_RecursiveDetailContext* kU_RecursiveDetail();
@@ -1998,7 +2014,7 @@ public:
     antlr4::tree::TerminalNode *TRAIL();
     antlr4::tree::TerminalNode *ACYCLIC();
 
-   
+
   };
 
   KU_RecursiveTypeContext* kU_RecursiveType();
@@ -2013,7 +2029,7 @@ public:
     OC_UpperBoundContext *oC_UpperBound();
     OC_IntegerLiteralContext *oC_IntegerLiteral();
 
-   
+
   };
 
   OC_RangeLiteralContext* oC_RangeLiteral();
@@ -2030,7 +2046,7 @@ public:
     std::vector<KU_RecursiveProjectionItemsContext *> kU_RecursiveProjectionItems();
     KU_RecursiveProjectionItemsContext* kU_RecursiveProjectionItems(size_t i);
 
-   
+
   };
 
   KU_RecursiveComprehensionContext* kU_RecursiveComprehension();
@@ -2043,7 +2059,7 @@ public:
     antlr4::tree::TerminalNode* SP(size_t i);
     OC_ProjectionItemsContext *oC_ProjectionItems();
 
-   
+
   };
 
   KU_RecursiveProjectionItemsContext* kU_RecursiveProjectionItems();
@@ -2054,7 +2070,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *DecimalInteger();
 
-   
+
   };
 
   OC_LowerBoundContext* oC_LowerBound();
@@ -2065,7 +2081,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *DecimalInteger();
 
-   
+
   };
 
   OC_UpperBoundContext* oC_UpperBound();
@@ -2076,7 +2092,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_SchemaNameContext *oC_SchemaName();
 
-   
+
   };
 
   OC_LabelNameContext* oC_LabelName();
@@ -2087,7 +2103,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_SchemaNameContext *oC_SchemaName();
 
-   
+
   };
 
   OC_RelTypeNameContext* oC_RelTypeName();
@@ -2098,7 +2114,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_OrExpressionContext *oC_OrExpression();
 
-   
+
   };
 
   OC_ExpressionContext* oC_Expression();
@@ -2114,7 +2130,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> OR();
     antlr4::tree::TerminalNode* OR(size_t i);
 
-   
+
   };
 
   OC_OrExpressionContext* oC_OrExpression();
@@ -2130,7 +2146,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> XOR();
     antlr4::tree::TerminalNode* XOR(size_t i);
 
-   
+
   };
 
   OC_XorExpressionContext* oC_XorExpression();
@@ -2146,7 +2162,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> AND();
     antlr4::tree::TerminalNode* AND(size_t i);
 
-   
+
   };
 
   OC_AndExpressionContext* oC_AndExpression();
@@ -2161,7 +2177,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_NotExpressionContext* oC_NotExpression();
@@ -2179,7 +2195,7 @@ public:
     antlr4::tree::TerminalNode* SP(size_t i);
     antlr4::tree::TerminalNode *INVALID_NOT_EQUAL();
 
-   
+
   };
 
   OC_ComparisonExpressionContext* oC_ComparisonExpression();
@@ -2189,7 +2205,7 @@ public:
     KU_ComparisonOperatorContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
 
-   
+
   };
 
   KU_ComparisonOperatorContext* kU_ComparisonOperator();
@@ -2203,7 +2219,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_BitwiseOrOperatorExpressionContext* kU_BitwiseOrOperatorExpression();
@@ -2217,7 +2233,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_BitwiseAndOperatorExpressionContext* kU_BitwiseAndOperatorExpression();
@@ -2233,7 +2249,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_BitShiftOperatorExpressionContext* kU_BitShiftOperatorExpression();
@@ -2243,7 +2259,7 @@ public:
     KU_BitShiftOperatorContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
 
-   
+
   };
 
   KU_BitShiftOperatorContext* kU_BitShiftOperator();
@@ -2259,7 +2275,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_AddOrSubtractExpressionContext* oC_AddOrSubtractExpression();
@@ -2270,7 +2286,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *MINUS();
 
-   
+
   };
 
   KU_AddOrSubtractOperatorContext* kU_AddOrSubtractOperator();
@@ -2286,7 +2302,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_MultiplyDivideModuloExpressionContext* oC_MultiplyDivideModuloExpression();
@@ -2297,7 +2313,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *STAR();
 
-   
+
   };
 
   KU_MultiplyDivideModuloOperatorContext* kU_MultiplyDivideModuloOperator();
@@ -2311,7 +2327,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_PowerOfExpressionContext* oC_PowerOfExpression();
@@ -2326,7 +2342,7 @@ public:
     std::vector<OC_ListOperatorExpressionContext *> oC_ListOperatorExpression();
     OC_ListOperatorExpressionContext* oC_ListOperatorExpression(size_t i);
 
-   
+
   };
 
   OC_StringListNullOperatorExpressionContext* oC_StringListNullOperatorExpression();
@@ -2343,7 +2359,7 @@ public:
     OC_ExpressionContext* oC_Expression(size_t i);
     antlr4::tree::TerminalNode *COLON();
 
-   
+
   };
 
   OC_ListOperatorExpressionContext* oC_ListOperatorExpression();
@@ -2361,7 +2377,7 @@ public:
     antlr4::tree::TerminalNode *ENDS();
     antlr4::tree::TerminalNode *CONTAINS();
 
-   
+
   };
 
   OC_StringOperatorExpressionContext* oC_StringOperatorExpression();
@@ -2372,7 +2388,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_RegularExpressionContext* oC_RegularExpression();
@@ -2387,7 +2403,7 @@ public:
     antlr4::tree::TerminalNode *NULL_();
     antlr4::tree::TerminalNode *NOT();
 
-   
+
   };
 
   OC_NullOperatorExpressionContext* oC_NullOperatorExpression();
@@ -2403,7 +2419,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_UnaryAddSubtractOrFactorialExpressionContext* oC_UnaryAddSubtractOrFactorialExpression();
@@ -2418,7 +2434,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_PropertyOrLabelsExpressionContext* oC_PropertyOrLabelsExpression();
@@ -2437,7 +2453,7 @@ public:
     OC_VariableContext *oC_Variable();
     OC_QuantifierContext *oC_Quantifier();
 
-   
+
   };
 
   OC_AtomContext* oC_Atom();
@@ -2454,7 +2470,7 @@ public:
     antlr4::tree::TerminalNode *NONE();
     antlr4::tree::TerminalNode *SINGLE();
 
-   
+
   };
 
   OC_QuantifierContext* oC_Quantifier();
@@ -2467,7 +2483,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_WhereContext *oC_Where();
 
-   
+
   };
 
   OC_FilterExpressionContext* oC_FilterExpression();
@@ -2482,7 +2498,7 @@ public:
     antlr4::tree::TerminalNode *IN();
     OC_ExpressionContext *oC_Expression();
 
-   
+
   };
 
   OC_IdInCollContext* oC_IdInColl();
@@ -2498,7 +2514,7 @@ public:
     OC_ListLiteralContext *oC_ListLiteral();
     KU_StructLiteralContext *kU_StructLiteral();
 
-   
+
   };
 
   OC_LiteralContext* oC_Literal();
@@ -2510,7 +2526,7 @@ public:
     antlr4::tree::TerminalNode *TRUE();
     antlr4::tree::TerminalNode *FALSE();
 
-   
+
   };
 
   OC_BooleanLiteralContext* oC_BooleanLiteral();
@@ -2525,7 +2541,7 @@ public:
     std::vector<KU_ListEntryContext *> kU_ListEntry();
     KU_ListEntryContext* kU_ListEntry(size_t i);
 
-   
+
   };
 
   OC_ListLiteralContext* oC_ListLiteral();
@@ -2537,7 +2553,7 @@ public:
     antlr4::tree::TerminalNode *SP();
     OC_ExpressionContext *oC_Expression();
 
-   
+
   };
 
   KU_ListEntryContext* kU_ListEntry();
@@ -2551,7 +2567,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_StructLiteralContext* kU_StructLiteral();
@@ -2567,7 +2583,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_StructFieldContext* kU_StructField();
@@ -2580,7 +2596,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_ParenthesizedExpressionContext* oC_ParenthesizedExpression();
@@ -2601,7 +2617,7 @@ public:
     OC_FunctionNameContext *oC_FunctionName();
     antlr4::tree::TerminalNode *DISTINCT();
 
-   
+
   };
 
   OC_FunctionInvocationContext* oC_FunctionInvocation();
@@ -2612,7 +2628,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_SymbolicNameContext *oC_SymbolicName();
 
-   
+
   };
 
   OC_FunctionNameContext* oC_FunctionName();
@@ -2628,7 +2644,7 @@ public:
     antlr4::tree::TerminalNode* SP(size_t i);
     KU_LambdaParameterContext *kU_LambdaParameter();
 
-   
+
   };
 
   KU_FunctionParameterContext* kU_FunctionParameter();
@@ -2643,7 +2659,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_LambdaParameterContext* kU_LambdaParameter();
@@ -2657,7 +2673,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   KU_LambdaVarsContext* kU_LambdaVars();
@@ -2672,7 +2688,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_PathPatternsContext* oC_PathPatterns();
@@ -2690,7 +2706,7 @@ public:
     OC_WhereContext *oC_Where();
     KU_HintContext *kU_Hint();
 
-   
+
   };
 
   OC_ExistCountSubqueryContext* oC_ExistCountSubquery();
@@ -2703,7 +2719,7 @@ public:
     antlr4::tree::TerminalNode *STAR();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_PropertyLookupContext* oC_PropertyLookup();
@@ -2722,7 +2738,7 @@ public:
     std::vector<OC_CaseAlternativeContext *> oC_CaseAlternative();
     OC_CaseAlternativeContext* oC_CaseAlternative(size_t i);
 
-   
+
   };
 
   OC_CaseExpressionContext* oC_CaseExpression();
@@ -2738,7 +2754,7 @@ public:
     std::vector<antlr4::tree::TerminalNode *> SP();
     antlr4::tree::TerminalNode* SP(size_t i);
 
-   
+
   };
 
   OC_CaseAlternativeContext* oC_CaseAlternative();
@@ -2749,7 +2765,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_SymbolicNameContext *oC_SymbolicName();
 
-   
+
   };
 
   OC_VariableContext* oC_Variable();
@@ -2761,7 +2777,7 @@ public:
     OC_DoubleLiteralContext *oC_DoubleLiteral();
     OC_IntegerLiteralContext *oC_IntegerLiteral();
 
-   
+
   };
 
   OC_NumberLiteralContext* oC_NumberLiteral();
@@ -2773,7 +2789,7 @@ public:
     OC_SymbolicNameContext *oC_SymbolicName();
     antlr4::tree::TerminalNode *DecimalInteger();
 
-   
+
   };
 
   OC_ParameterContext* oC_Parameter();
@@ -2786,7 +2802,7 @@ public:
     OC_PropertyLookupContext *oC_PropertyLookup();
     antlr4::tree::TerminalNode *SP();
 
-   
+
   };
 
   OC_PropertyExpressionContext* oC_PropertyExpression();
@@ -2797,7 +2813,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_SchemaNameContext *oC_SchemaName();
 
-   
+
   };
 
   OC_PropertyKeyNameContext* oC_PropertyKeyName();
@@ -2808,7 +2824,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *DecimalInteger();
 
-   
+
   };
 
   OC_IntegerLiteralContext* oC_IntegerLiteral();
@@ -2820,7 +2836,7 @@ public:
     antlr4::tree::TerminalNode *ExponentDecimalReal();
     antlr4::tree::TerminalNode *RegularDecimalReal();
 
-   
+
   };
 
   OC_DoubleLiteralContext* oC_DoubleLiteral();
@@ -2831,7 +2847,7 @@ public:
     virtual size_t getRuleIndex() const override;
     OC_SymbolicNameContext *oC_SymbolicName();
 
-   
+
   };
 
   OC_SchemaNameContext* oC_SchemaName();
@@ -2846,7 +2862,7 @@ public:
     antlr4::tree::TerminalNode *HexLetter();
     KU_NonReservedKeywordsContext *kU_NonReservedKeywords();
 
-   
+
   };
 
   OC_SymbolicNameContext* oC_SymbolicName();
@@ -2909,13 +2925,14 @@ public:
     antlr4::tree::TerminalNode *USE();
     antlr4::tree::TerminalNode *UNINSTALL();
     antlr4::tree::TerminalNode *UPDATE();
+    antlr4::tree::TerminalNode *VACUUM();
     antlr4::tree::TerminalNode *WRITE();
     antlr4::tree::TerminalNode *FROM();
     antlr4::tree::TerminalNode *TO();
     antlr4::tree::TerminalNode *YIELD();
     antlr4::tree::TerminalNode *USER();
 
-   
+
   };
 
   KU_NonReservedKeywordsContext* kU_NonReservedKeywords();
@@ -2925,7 +2942,7 @@ public:
     OC_LeftArrowHeadContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
 
-   
+
   };
 
   OC_LeftArrowHeadContext* oC_LeftArrowHead();
@@ -2935,7 +2952,7 @@ public:
     OC_RightArrowHeadContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
 
-   
+
   };
 
   OC_RightArrowHeadContext* oC_RightArrowHead();
@@ -2946,7 +2963,7 @@ public:
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *MINUS();
 
-   
+
   };
 
   OC_DashContext* oC_Dash();

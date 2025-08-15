@@ -119,6 +119,8 @@ public:
     std::unique_ptr<BoundStatement> bindAlterFromToConnection(
         const parser::Statement& statement) const;
 
+    std::unique_ptr<BoundStatement> bindVacuum(const parser::Statement& statement) const;
+
     std::vector<PropertyDefinition> bindPropertyDefinitions(
         const std::vector<parser::ParsedPropertyDefinition>& parsedDefinitions,
         const std::string& tableName);

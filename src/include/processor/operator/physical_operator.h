@@ -73,6 +73,7 @@ enum class PhysicalOperatorType : uint8_t {
     UNWIND,
     USE_DATABASE,
     UNINSTALL_EXTENSION,
+    VACUUM,
 };
 
 class PhysicalOperator;

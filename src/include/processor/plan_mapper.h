@@ -164,6 +164,7 @@ public:
     std::unique_ptr<PhysicalOperator> mapUnwind(const planner::LogicalOperator* logicalOperator);
     std::unique_ptr<PhysicalOperator> mapUseDatabase(
         const planner::LogicalOperator* logicalOperator);
+    std::unique_ptr<PhysicalOperator> mapVacuum(const planner::LogicalOperator* logicalOperator);
     std::unique_ptr<PhysicalOperator> mapExtensionClause(
         const planner::LogicalOperator* logicalOperator);
 

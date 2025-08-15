@@ -238,6 +238,9 @@ public:
     // Transform extension.
     std::unique_ptr<Statement> transformExtension(CypherParser::KU_ExtensionContext& ctx);
 
+    // Transform vacuum.
+    std::unique_ptr<Statement> transformVacuum(CypherParser::KU_VacuumContext& ctx);
+
     // Transform attach/detach/use database.
     std::unique_ptr<Statement> transformAttachDatabase(CypherParser::KU_AttachDatabaseContext& ctx);
     std::unique_ptr<Statement> transformDetachDatabase(CypherParser::KU_DetachDatabaseContext& ctx);

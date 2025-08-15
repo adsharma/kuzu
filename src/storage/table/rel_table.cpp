@@ -531,5 +531,9 @@ void RelTable::deserialize(main::ClientContext*, StorageManager*, Deserializer& 
     }
 }
 
+void RelTable::vacuum(transaction::Transaction* transaction) {
+    printf("vacuum called on rel table %s\n", tableName.c_str());
+}
+
 } // namespace storage
 } // namespace kuzu

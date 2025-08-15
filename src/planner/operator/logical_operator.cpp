@@ -106,6 +106,8 @@ std::string LogicalOperatorUtils::logicalOperatorTypeToString(LogicalOperatorTyp
         return "UNWIND";
     case LogicalOperatorType::USE_DATABASE:
         return "USE_DATABASE";
+    case LogicalOperatorType::VACUUM:
+        return "VACUUM";
     case LogicalOperatorType::CREATE_TYPE:
         return "CREATE_TYPE";
     case LogicalOperatorType::EXTENSION_CLAUSE:

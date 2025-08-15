@@ -1,4 +1,3 @@
-
 ku_Statements
     : oC_Cypher ( SP? ';' SP? oC_Cypher )* SP? EOF ;
 
@@ -26,7 +25,8 @@ oC_Statement
         | kU_ImportDatabase
         | kU_AttachDatabase
         | kU_DetachDatabase
-        | kU_UseDatabase;
+        | kU_UseDatabase
+        | kU_Vacuum;
 
 kU_CopyFrom
     : COPY SP oC_SchemaName kU_ColumnNames? SP FROM SP kU_ScanSource ( SP? '(' SP? kU_Options SP? ')' )? ;
@@ -68,6 +68,9 @@ kU_DetachDatabase
 
 kU_UseDatabase
     : USE SP oC_SchemaName;
+
+kU_Vacuum
+    : VACUUM SP oC_SchemaName;
 
 kU_StandaloneCall
     : CALL SP oC_SymbolicName SP? '=' SP? oC_Expression
@@ -758,6 +761,7 @@ kU_NonReservedKeywords
         | USE
         | UNINSTALL
         | UPDATE
+        | VACUUM
         | WRITE
         | FROM
         | TO
@@ -895,3 +899,5 @@ fragment ID_Start : [\p{ID_Start}] ;
 
 // This is used to capture unknown lexer input (e.g. !) to avoid parser exception.
 Unknown : .;
+
+VACUUM: 'VACUUM'

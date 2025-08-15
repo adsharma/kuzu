@@ -7,7 +7,8 @@ add_library(kuzu_processor_operator_simple
         import_db.cpp
         export_db.cpp
         use_database.cpp
-        uninstall_extension.cpp)
+        uninstall_extension.cpp
+        vacuum.cpp)
 
 set(ALL_OBJECT_FILES
         ${ALL_OBJECT_FILES} $<TARGET_OBJECTS:kuzu_processor_operator_simple>

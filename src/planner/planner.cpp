@@ -84,6 +84,9 @@ LogicalPlan Planner::planStatement(const BoundStatement& statement) {
     case StatementType::ALTER: {
         return planAlter(statement);
     }
+    case StatementType::VACUUM: {
+        return planVacuum(statement);
+    }
     case StatementType::STANDALONE_CALL: {
         return planStandaloneCall(statement);
     }

@@ -4,6 +4,7 @@
 #include "binder/ddl/bound_create_table.h"
 #include "binder/ddl/bound_create_type.h"
 #include "binder/ddl/bound_drop.h"
+#include "binder/bound_vacuum.h"
 #include "binder/expression_visitor.h"
 #include "catalog/catalog.h"
 #include "catalog/catalog_entry/node_table_catalog_entry.h"
@@ -23,6 +24,7 @@
 #include "parser/ddl/create_table_info.h"
 #include "parser/ddl/create_type.h"
 #include "parser/ddl/drop.h"
+#include "parser/ddl/vacuum_statement.h"
 #include "parser/expression/parsed_function_expression.h"
 #include "parser/expression/parsed_literal_expression.h"
 
@@ -482,6 +484,19 @@ std::unique_ptr<BoundStatement> Binder::bindAlterFromToConnection(
     auto boundInfo =
         BoundAlterInfo(info->type, tableName, std::move(boundExtraInfo), info->onConflict);
     return std::make_unique<BoundAlter>(std::move(boundInfo));
+}
+
+std::unique_ptr<BoundStatement> Binder::bindVacuum(const Statement& statement) const {
+    auto& vacuumStatement = statement.constCast<VacuumStatement>();
+    auto tableName = vacuumStatement.getTableName();
+
+    // Validate that the table exists
+    auto catalog = clientContext->getCatalog();
+    if (!catalog->containsTable(clientContext->getTransaction(), tableName)) {
+        throw BinderException(stringFormat("Table {} does not exist.", tableName));
+    }
+
+    return std::make_unique<BoundVacuumStatement>(tableName);
 }
 
 } // namespace binder

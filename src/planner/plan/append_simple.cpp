@@ -12,12 +12,14 @@
 #include "binder/ddl/bound_create_table.h"
 #include "binder/ddl/bound_create_type.h"
 #include "binder/ddl/bound_drop.h"
+#include "binder/bound_vacuum.h"
 #include "extension/planner_extension.h"
 #include "planner/operator/ddl/logical_alter.h"
 #include "planner/operator/ddl/logical_create_sequence.h"
 #include "planner/operator/ddl/logical_create_table.h"
 #include "planner/operator/ddl/logical_create_type.h"
 #include "planner/operator/ddl/logical_drop.h"
+#include "planner/operator/ddl/logical_vacuum.h"
 #include "planner/operator/logical_create_macro.h"
 #include "planner/operator/logical_explain.h"
 #include "planner/operator/logical_noop.h"
@@ -92,6 +94,12 @@ LogicalPlan Planner::planDrop(const BoundStatement& statement) {
 LogicalPlan Planner::planAlter(const BoundStatement& statement) {
     auto& alter = statement.constCast<BoundAlter>();
     auto op = std::make_shared<LogicalAlter>(alter.getInfo().copy());
+    return getSimplePlan(std::move(op));
+}
+
+LogicalPlan Planner::planVacuum(const BoundStatement& statement) {
+    auto& vacuum = statement.constCast<BoundVacuumStatement>();
+    auto op = std::make_shared<LogicalVacuum>(vacuum.getTableName());
     return getSimplePlan(std::move(op));
 }
 

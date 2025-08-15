@@ -5,6 +5,7 @@
 #include "parser/ddl/create_type.h"
 #include "parser/ddl/drop.h"
 #include "parser/ddl/drop_info.h"
+#include "parser/ddl/vacuum_statement.h"
 #include "parser/transformer.h"
 
 using namespace kuzu::common;
@@ -346,6 +347,11 @@ std::string Transformer::transformPrimaryKey(CypherParser::KU_CreateNodeConstrai
 
 std::string Transformer::transformPrimaryKey(CypherParser::KU_ColumnDefinitionContext& ctx) {
     return transformPropertyKeyName(*ctx.oC_PropertyKeyName());
+}
+
+std::unique_ptr<Statement> Transformer::transformVacuum(CypherParser::KU_VacuumContext& ctx) {
+    auto tableName = transformSchemaName(*ctx.oC_SchemaName());
+    return std::make_unique<VacuumStatement>(std::move(tableName));
 }
 
 } // namespace parser

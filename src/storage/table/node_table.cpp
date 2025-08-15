@@ -847,5 +847,9 @@ void NodeTable::deserialize(main::ClientContext* context, StorageManager* storag
     }
 }
 
+void NodeTable::vacuum(transaction::Transaction* transaction) {
+    printf("vacuum called on node table %s\n", tableName.c_str());
+}
+
 } // namespace storage
 } // namespace kuzu

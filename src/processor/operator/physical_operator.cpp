@@ -126,6 +126,8 @@ std::string PhysicalOperatorUtils::operatorTypeToString(PhysicalOperatorType ope
         return "USE_DATABASE";
     case PhysicalOperatorType::UNINSTALL_EXTENSION:
         return "UNINSTALL_EXTENSION";
+    case PhysicalOperatorType::VACUUM:
+        return "VACUUM";
     default:
         throw RuntimeException("Unknown physical operator type.");
     }

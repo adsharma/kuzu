@@ -224,6 +224,8 @@ public:
     void deserialize(main::ClientContext* context, StorageManager* storageManager,
         common::Deserializer& deSer) override;
 
+    void vacuum(transaction::Transaction* transaction);
+
 private:
     static void prepareCommitForNodeGroup(const transaction::Transaction* transaction,
         const std::vector<common::column_id_t>& columnIDs, const NodeGroup& localNodeGroup,

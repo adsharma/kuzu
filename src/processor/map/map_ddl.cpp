@@ -3,12 +3,14 @@
 #include "planner/operator/ddl/logical_create_table.h"
 #include "planner/operator/ddl/logical_create_type.h"
 #include "planner/operator/ddl/logical_drop.h"
+#include "planner/operator/ddl/logical_vacuum.h"
 #include "processor/expression_mapper.h"
 #include "processor/operator/ddl/alter.h"
 #include "processor/operator/ddl/create_sequence.h"
 #include "processor/operator/ddl/create_table.h"
 #include "processor/operator/ddl/create_type.h"
 #include "processor/operator/ddl/drop.h"
+#include "processor/operator/ddl/vacuum.h"
 #include "processor/plan_mapper.h"
 #include "processor/result/factorized_table_util.h"
 
@@ -76,6 +78,15 @@ std::unique_ptr<PhysicalOperator> PlanMapper::mapAlter(const LogicalOperator* lo
         FactorizedTableUtils::getSingleStringColumnFTable(clientContext->getMemoryManager());
     return std::make_unique<Alter>(alter.getInfo()->copy(), std::move(defaultValueEvaluator),
         std::move(messageTable), getOperatorID(), std::move(printInfo));
+}
+
+std::unique_ptr<PhysicalOperator> PlanMapper::mapVacuum(const LogicalOperator* logicalOperator) {
+    auto& vacuum = logicalOperator->constCast<LogicalVacuum>();
+    auto printInfo = std::make_unique<VacuumPrintInfo>(vacuum.getTableName());
+    auto messageTable =
+        FactorizedTableUtils::getSingleStringColumnFTable(clientContext->getMemoryManager());
+    return std::make_unique<Vacuum>(vacuum.getTableName(), std::move(messageTable), getOperatorID(),
+        std::move(printInfo));
 }
 
 } // namespace processor
