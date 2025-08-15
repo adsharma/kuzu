@@ -1,5 +1,6 @@
 #include "processor/operator/ddl/vacuum.h"
 
+#include <iostream>
 #include "catalog/catalog.h"
 #include "catalog/catalog_entry/node_table_catalog_entry.h"
 #include "catalog/catalog_entry/rel_group_catalog_entry.h"
@@ -47,13 +48,8 @@ void Vacuum::executeInternal(ExecutionContext* context) {
             stringFormat("Table {} is not a valid table type for VACUUM operation.", tableName)};
     }
 
-    // Set success message
-    auto messageValue = std::make_shared<ValueVector>(LogicalType::STRING(),
-        clientContext->getMemoryManager());
-    messageValue->setNull(0, false);
-    messageValue->copyFromValue(0,
-        Value::createValue(stringFormat("Table {} vacuumed successfully.", tableName)));
-    messageTable->append(std::vector<common::ValueVector*>{messageValue.get()});
+    // Print success message to stdout
+    std::cout << stringFormat("Table {} vacuumed successfully.", tableName) << std::endl;
 }
 
 } // namespace processor

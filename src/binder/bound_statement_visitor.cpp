@@ -73,6 +73,9 @@ void BoundStatementVisitor::visit(const BoundStatement& statement) {
     case StatementType::EXTENSION_CLAUSE: {
         visitExtensionClause(statement);
     } break;
+    case StatementType::VACUUM: {
+        visitVacuum(statement);
+    } break;
     default:
         KU_UNREACHABLE;
     }

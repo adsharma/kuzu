@@ -1,5 +1,6 @@
 #include "binder/bound_export_database.h"
 #include "binder/bound_import_database.h"
+#include "binder/bound_vacuum.h"
 #include "catalog/catalog.h"
 #include "common/file_system/virtual_file_system.h"
 #include "common/string_utils.h"
@@ -8,6 +9,7 @@
 #include "planner/operator/persistent/logical_copy_to.h"
 #include "planner/operator/simple/logical_export_db.h"
 #include "planner/operator/simple/logical_import_db.h"
+#include "planner/operator/simple/logical_vacuum.h"
 #include "planner/planner.h"
 
 using namespace kuzu::binder;
@@ -71,6 +73,8 @@ LogicalPlan Planner::planImportDatabase(const BoundStatement& statement) {
     plan.setLastOperator(std::move(importDatabase));
     return plan;
 }
+
+
 
 } // namespace planner
 } // namespace kuzu

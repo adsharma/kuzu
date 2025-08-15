@@ -59,6 +59,7 @@ protected:
     virtual void visitUseDatabase(const BoundStatement&) {}
     virtual void visitStandaloneCallFunction(const BoundStatement&) {}
     virtual void visitExtensionClause(const BoundStatement&) {}
+    virtual void visitVacuum(const BoundStatement&) {}
 };
 
 } // namespace binder

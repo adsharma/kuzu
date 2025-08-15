@@ -59,6 +59,7 @@ private:
     virtual void visitUseDatabase(const Statement& /*statement*/) {}
     virtual void visitStandaloneCallFunction(const Statement& /*statement*/) {}
     virtual void visitExtensionClause(const Statement& /*statement*/) {}
+    virtual void visitVacuum(const Statement& /*statement*/) {}
     // LCOV_EXCL_STOP
 };
 
