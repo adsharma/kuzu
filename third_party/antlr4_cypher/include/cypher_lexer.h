@@ -39,13 +39,14 @@ public:
     TRAIL = 140, TRANSACTION = 141, TRUE = 142, TYPE = 143, UNION = 144, 
     UNWIND = 145, UNINSTALL = 146, UPDATE = 147, USE = 148, WHEN = 149, 
     WHERE = 150, WITH = 151, WRITE = 152, WSHORTEST = 153, XOR = 154, SINGLE = 155, 
-    YIELD = 156, USER = 157, DECIMAL = 158, STAR = 159, L_SKIP = 160, INVALID_NOT_EQUAL = 161, 
-    COLON = 162, MINUS = 163, FACTORIAL = 164, StringLiteral = 165, EscapedChar = 166, 
-    DecimalInteger = 167, HexLetter = 168, HexDigit = 169, Digit = 170, 
-    NonZeroDigit = 171, NonZeroOctDigit = 172, ZeroDigit = 173, ExponentDecimalReal = 174, 
-    RegularDecimalReal = 175, UnescapedSymbolicName = 176, IdentifierStart = 177, 
-    IdentifierPart = 178, EscapedSymbolicName = 179, SP = 180, WHITESPACE = 181, 
-    CypherComment = 182, Unknown = 183
+    YIELD = 156, USER = 157, VACUUM = 158, DECIMAL = 159, STAR = 160, L_SKIP = 161, 
+    INVALID_NOT_EQUAL = 162, COLON = 163, MINUS = 164, FACTORIAL = 165, 
+    StringLiteral = 166, EscapedChar = 167, DecimalInteger = 168, HexLetter = 169, 
+    HexDigit = 170, Digit = 171, NonZeroDigit = 172, NonZeroOctDigit = 173, 
+    ZeroDigit = 174, ExponentDecimalReal = 175, RegularDecimalReal = 176, 
+    UnescapedSymbolicName = 177, IdentifierStart = 178, IdentifierPart = 179, 
+    EscapedSymbolicName = 180, SP = 181, WHITESPACE = 182, CypherComment = 183, 
+    Unknown = 184
   };
 
   explicit CypherLexer(antlr4::CharStream *input);

@@ -238,6 +238,8 @@ YIELD : ( 'Y' | 'y' ) ( 'I' | 'i' ) ( 'E' | 'e' ) ( 'L' | 'l' ) ( 'D' | 'd' ) ;
 
 USER : ( 'U' | 'u' ) ( 'S' | 's' ) ( 'E' | 'e' ) ( 'R' | 'r' ) ;
 
+VACUUM : ( 'V' | 'v' ) ( 'A' | 'a' ) ( 'C' | 'c' ) ( 'U' | 'u' ) ( 'U' | 'u' ) ( 'M' | 'm' ) ;
+
 
 ku_Statements
     : oC_Cypher ( SP? ';' SP? oC_Cypher )* SP? EOF ;
@@ -1002,12 +1004,12 @@ kU_NonReservedKeywords
         | USE
         | UNINSTALL
         | UPDATE
-        | VACUUM
         | WRITE
         | FROM
         | TO
         | YIELD
         | USER
+        | VACUUM
         ;
 
 UnescapedSymbolicName
@@ -1140,5 +1142,3 @@ fragment ID_Start : [\p{ID_Start}] ;
 
 // This is used to capture unknown lexer input (e.g. !) to avoid parser exception.
 Unknown : .;
-
-VACUUM: 'VACUUM'

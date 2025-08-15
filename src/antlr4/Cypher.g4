@@ -761,12 +761,12 @@ kU_NonReservedKeywords
         | USE
         | UNINSTALL
         | UPDATE
-        | VACUUM
         | WRITE
         | FROM
         | TO
         | YIELD
         | USER
+        | VACUUM
         ;
 
 UnescapedSymbolicName
@@ -899,5 +899,3 @@ fragment ID_Start : [\p{ID_Start}] ;
 
 // This is used to capture unknown lexer input (e.g. !) to avoid parser exception.
 Unknown : .;
-
-VACUUM: 'VACUUM'
